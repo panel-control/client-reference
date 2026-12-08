@@ -28,16 +28,6 @@ def assert_exchanges_valid(client):
             jsonschema.validate(resp.data, schema("error"))
 
 
-@pytest.fixture(autouse=True)
-def _server_reference_name_optional(monkeypatch):
-    """server-reference v0.1.0 still requires device.name in hello (contract 2.1.0: optional, clients omit it).
-    Patched here until the server is fixed; a no-op once it is."""
-    from panel_control_server.core import validation
-    if "name" in validation._DEVICE_REQ:
-        monkeypatch.setattr(validation, "_DEVICE_REQ", ("manufacturer", "model", "sw_version"))
-        monkeypatch.setattr(validation, "_DEVICE_OPT", validation._DEVICE_OPT + ("name",))
-
-
 @pytest.fixture
 async def server(aiohttp_server, tmp_path):
     srv = await aiohttp_server(create_app(tmp_path / "server-state.json"))
