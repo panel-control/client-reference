@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "panel-control-client"
+version = "0.1.0"
+description = "Reference implementation and simulator of a Panel Control client (device)"
+requires-python = ">=3.12"
+dependencies = ["aiohttp"]
+
+[project.optional-dependencies]
+# also needed for the tests: pip install -e ../server-reference (local path, not on PyPI)
+dev = ["pytest", "pytest-aiohttp", "pytest-asyncio", "jsonschema"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["panel_control_client"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["ignore::aiohttp.web_exceptions.NotAppKeyWarning"]
